@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import { NAV_ITEMS, SITE } from '@/data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<dialog class="cmd-dialog" id="cmd-palette" aria-label="快捷命令面板">
+  <input
+    class="cmd-input"
+    type="search"
+    placeholder="搜索页面章节、项目复盘或快捷操作…"
+    autocomplete="off"
+    aria-label="搜索快捷命令"
+    aria-describedby="cmd-help"
+  />
+  <div class="cmd-list">
+    <button
+      class="cmd-item"
+      type="button"
+      data-cmd-item
+      data-copy={SITE.email}
+      data-keywords={`email 邮箱 联系 ${SITE.email}`}
+    >
+      <span data-copy-label>复制联系邮箱 {SITE.email}</span>
+      <span class="pr-num">Copy</span>
+    </button>
+
+    <button
+      class="cmd-item"
+      type="button"
+      data-cmd-item
+      data-theme-toggle
+      data-keywords="theme 主题 深色 浅色 dark light"
+    >
+      <span>切换深色 / 浅色模式</span>
+      <span class="pr-num">Theme</span>
+    </button>
+
+    {projects.map((p) => (
+      <button
+        class="cmd-item"
+        type="button"
+        data-cmd-item
+        data-open-case={p.id}
+        data-keywords={`${p.data.title} ${p.data.subtitle} ${p.data.stack.join(' ')}`}
+      >
+        <span>复盘：{p.data.title}</span>
+        <span class="pr-num">Case</span>
+      </button>
+    ))}
+
+    {NAV_ITEMS.map((item) => (
+      <a class="cmd-item" href={item.href} data-cmd-item data-keywords={item.label}>
+        <span>跳转到「{item.label}」</span>
+        <span class="pr-num">Section</span>
+      </a>
+    ))}
+
+    <a
+      class="cmd-item"
+      href={SITE.githubUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cmd-item
+      data-keywords="github 仓库"
+    >
+      <span>打开 GitHub 主页</span>
+      <span class="pr-num">↗</span>
+    </a>
+  </div>
+  <p class="cmd-empty" data-cmd-empty hidden>没有找到匹配项，试试「项目」「邮箱」或「主题」。</p>
+  <p class="sr-only" data-cmd-current role="status" aria-live="polite"></p>
+  <div class="cmd-help" id="cmd-help"><span>↑ ↓ 选择 · Enter 打开</span><button class="text-link" type="button" data-close-cmd>关闭 Esc</button></div>
+</dialog>

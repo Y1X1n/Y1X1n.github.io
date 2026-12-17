@@ -1,0 +1,74 @@
+---
+import '@/styles/tokens.css';
+import '@/styles/base.css';
+import '@/styles/components.css';
+import { SITE } from '@/data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = SITE.title, description = SITE.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F6F5F0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://0803.xin/" />
+    <link rel="canonical" href="https://0803.xin/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=yx3" />
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/google-sans-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/qwitcher-grypen-sig.woff2" as="font" type="font/woff2" crossorigin />
+    <script is:inline>
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('theme'); } catch {}
+        const theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#101319' : '#F6F5F0');
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const skipParam = /(?:[?&])intro=0(?:&|$)/.test(location.search);
+        const deepCase = location.hash.startsWith('#case/');
+        if (reduced || skipParam || deepCase) {
+          document.documentElement.classList.add('no-intro');
+        } else {
+          document.documentElement.classList.add('intro-waiting');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <div class="site-intro" data-site-intro aria-hidden="true">
+      <div class="site-intro__bg"></div>
+      <canvas class="site-intro__canvas" data-intro-canvas></canvas>
+      <div class="site-intro__meta mono">
+        <span class="site-intro__brand">0803.XIN</span>
+        <span class="site-intro__hint">CLICK OR PRESS ANY KEY</span>
+        <span class="site-intro__count" data-intro-count>000</span>
+      </div>
+    </div>
+    <slot />
+    <div class="toast" data-toast role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="blueprint-cursor" data-cursor popover="manual" aria-hidden="true">
+      <span class="blueprint-cursor__ring"></span>
+    </div>
+    <script>
+      import '@/scripts/app';
+    </script>
+  </body>
+</html>

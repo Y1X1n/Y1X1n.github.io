@@ -1,0 +1,13 @@
+{
+  "syncedAt": "2026-12-07",
+  "mergedPrs": 13,
+  "projects": {
+    "dsh-prompt-optimizer": { "stars": 35, "version": "v0.6.7", "releases": 30 },
+    "we-for-vscode": { "stars": 6, "version": "v0.1.16", "releases": 11 },
+    "OfferCoach": { "stars": 1, "version": "Full-stack", "releases": 0 }
+  },
+  "upstream": {
+    "vllm-project/semantic-router": { "stars": "6.7K", "merged": 5, "open": 0 },
+    "elysia395/dsh-wallpaper-engine": { "stars": "9.1K", "merged": 8, "open": 0 }
+  }
+}

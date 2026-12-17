@@ -1,0 +1,123 @@
+@layer tokens, base, components;
+
+@layer tokens {
+  /* 自托管子集：Inter 刻意排除 U+2014（—），让中文破折号由中文字体连续渲染 */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/inter-var-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+      U+2000-2013, U+2015-206F, U+2190-21FF;
+  }
+
+  @font-face {
+    font-family: 'Google Sans';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/google-sans-var-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+      U+2000-2013, U+2015-206F, U+2190-21FF;
+  }
+
+  @font-face {
+    font-family: 'JetBrains Mono';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+2190-21FF;
+  }
+
+  @font-face {
+    font-family: 'Qwitcher Grypen';
+    font-style: normal;
+    font-weight: 700;
+    font-display: block;
+    src: url('/fonts/qwitcher-grypen-sig.woff2') format('woff2');
+    unicode-range: U+2E, U+31, U+58-59, U+6E;
+  }
+
+  :root {
+    color-scheme: light dark;
+
+    --bg-canvas: #F6F5F0;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EAECE8;
+    --bg-glass: rgba(246, 245, 240, 0.92);
+
+    --border-hairline: rgba(25, 29, 37, 0.12);
+    --border-strong: rgba(25, 29, 37, 0.26);
+
+    --ink-primary: #191D25;
+    --ink-secondary: #515963;
+    --ink-tertiary: #606870;
+
+    --accent: #204ED8;
+    --accent-hover: #1739A4;
+    --accent-soft: rgba(32, 78, 216, 0.07);
+    --on-accent: #FFFFFF;
+
+    --status-live: #15803D;
+    --status-live-soft: rgba(21, 128, 61, 0.10);
+    --status-review: #B45309;
+    --status-review-soft: rgba(180, 83, 9, 0.10);
+
+    /* Typography — Chinese-first sans + technical mono, hard floor >= 12px */
+    --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+    --font-google-sans: 'Google Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei UI', monospace;
+
+    --text-display: clamp(2.5rem, 6.15vw, 7.75rem);
+    --text-h2: clamp(1.75rem, 3.4vw, 4rem);
+    --text-h3: clamp(1.125rem, 1.5vw, 1.75rem);
+    --text-lead: 1.0625rem;
+    --text-body: clamp(.9375rem, 1vw, 1.125rem);
+    --text-sm: clamp(.8125rem, .9vw, 1rem);
+    --text-xs: 0.75rem; /* 12px hard minimum */
+
+    /* Layout & Elevation */
+    --gutter: clamp(20px, 4vw, 112px);
+    --header-h: 56px;
+
+    --r-sm: 4px;
+    --r-md: 8px;
+    --r-lg: 12px;
+    --r-xl: 16px;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 0 0 1px var(--border-hairline);
+    --shadow-lift: 0 12px 28px -12px rgba(20, 21, 23, 0.12), 0 0 0 1px var(--border-strong);
+    --shadow-dialog: 0 24px 64px -16px rgba(0, 0, 0, 0.24), 0 0 0 1px var(--border-strong);
+
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-theme='dark'] {
+    --bg-canvas: #101319;
+    --bg-surface: #181D26;
+    --bg-subtle: #202837;
+    --bg-glass: rgba(16, 19, 25, 0.92);
+
+    --border-hairline: rgba(189, 200, 222, 0.14);
+    --border-strong: rgba(189, 200, 222, 0.28);
+
+    --ink-primary: #F3F4EE;
+    --ink-secondary: #B6BEC9;
+    --ink-tertiary: #9EA8BA;
+
+    --accent: #A9C0FF;
+    --accent-hover: #CCD9FF;
+    --accent-soft: rgba(169, 192, 255, 0.09);
+    --on-accent: #101319;
+
+    --status-live: #34D399;
+    --status-live-soft: rgba(52, 211, 153, 0.12);
+    --status-review: #FBBF24;
+    --status-review-soft: rgba(251, 191, 36, 0.12);
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--border-hairline);
+    --shadow-lift: 0 16px 36px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border-strong);
+  }
+}

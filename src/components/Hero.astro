@@ -1,0 +1,113 @@
+---
+import { SITE } from '@/data/site';
+---
+
+<section class="hero" id="top" aria-labelledby="hero-title" data-scroll-scene="hero">
+  <div class="hero__blueprint" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero__eyebrow">
+      <span class="mono">CURIOUS MIND. HANDS-ON DEVELOPER.</span>
+      <a class="availability availability--link" href="#contact" aria-label="开放实习，北京或全远程，前往联系区域">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="availability__state">开放实习</span>
+        <span class="availability__sep" aria-hidden="true"></span>
+        <span class="availability__loc mono">北京 / 全远程</span>
+        <span class="availability__arrow mono" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="hero__hello">你好，我是 <strong>{SITE.name}</strong><span class="hero__alias mono"> / {SITE.alias}</span></p>
+        <h1 class="hero__title" id="hero-title" aria-label="不设边界，把想法做出来。">
+          {['不设边界，', '把想法做出来。'].map((line, lineIndex) => <span class:list={['hero__line', { 'hero__line--accent': lineIndex === 1 }]} aria-hidden="true">{Array.from(line).map((letter, index) => <span class="hero__letter" style={`--letter-delay:${lineIndex * 110 + index * 28 + 50}ms`}>{letter}</span>)}</span>)}
+        </h1>
+        <p class="hero__lead">网页、桌面应用、后端服务，也探索 AI。<br />不急着定义方向，更在意把一个好点子做成能用的东西。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#work">探索我的作品 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn--plain" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.64-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.58 9.58 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="hero__note"><span class="hero__note-line" aria-hidden="true"></span>在校生 · 持续学习，也持续动手</p>
+      </div>
+
+      <!-- FD-0803 Electromagnetic Flip-Dot Instrument -->
+      <figure
+        class="flipboard"
+        data-craft-stage
+        aria-label="FD-0803 交互式机械翻点板，鼠标扫过可掀起波浪，点击切换图案，按住拖拽可像素涂鸦"
+      >
+        <span class="flipboard__screw flipboard__screw--tl" aria-hidden="true"></span>
+        <span class="flipboard__screw flipboard__screw--tr" aria-hidden="true"></span>
+        <span class="flipboard__screw flipboard__screw--bl" aria-hidden="true"></span>
+        <span class="flipboard__screw flipboard__screw--br" aria-hidden="true"></span>
+
+        <div
+          class="flipboard__well"
+          data-fd-well
+          role="button"
+          tabindex="0"
+          aria-label="机械翻点阵列，点击切换下一幅图案，按住拖拽可绘制像素"
+        >
+          <canvas class="flipboard__canvas" data-fd-canvas aria-hidden="true"></canvas>
+        </div>
+
+        <figcaption class="flipboard__deck">
+          <div class="flipboard__field">
+            <span class="flipboard__prompt mono" aria-hidden="true">&gt;</span>
+            <label class="flipboard__input-wrap">
+              <span class="sr-only">输入中英文或数字在翻点板上实时显示</span>
+              <input
+                class="flipboard__input"
+                type="text"
+                maxlength="16"
+                spellcheck="false"
+                autocomplete="off"
+                placeholder="输入中/英文，实时翻牌…"
+                data-fd-input
+              />
+            </label>
+            <button
+              class="flipboard__clear"
+              type="button"
+              data-fd-clear
+              hidden
+              aria-label="恢复自动图案"
+              title="清除输入或涂鸦，恢复预设图案"
+            >
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 8a4.5 4.5 0 1 0 1.2-3.1L3.5 6" />
+                <path d="M3.5 3.2V6h2.8" />
+              </svg>
+              <span>复位</span>
+            </button>
+          </div>
+
+          <button
+            class="flipboard__sound"
+            type="button"
+            data-fd-sound
+            aria-pressed="false"
+            aria-label="开启或关闭机械翻牌音效"
+            title="开启实体机械翻牌咔哒声"
+          >
+            <span class="flipboard__led" aria-hidden="true"></span>
+            <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8h3l4-3.5v11L6.5 12h-3V8Z" />
+              <path class="flipboard__sound-off" d="m13.5 8 3.5 4m0-4-3.5 4" />
+              <path class="flipboard__sound-on" d="M13.8 7.4a3.8 3.8 0 0 1 0 5.2M16 5.2a6.8 6.8 0 0 1 0 9.6" />
+            </svg>
+            <span data-fd-sound-label>静音</span>
+          </button>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="hero__bottom">
+      <span class="hero__belief">好奇心，是一切的起点。</span>
+      <span class="hero__disciplines mono">WEB <span>/</span> DESKTOP <span>/</span> BACKEND <span>/</span> AI</span>
+      <a class="scroll-cue" href="#work" aria-label="向下浏览精选作品"><span>向下探索</span><span class="scroll-cue__arrow" aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,99 @@
+---
+import { CAPABILITIES } from '@/data/site';
+const descriptions = ['让模型走出聊天框，进入真实工作流。', '从界面到渲染，认真对待每一个像素。', '不止能跑，也要经得起真实场景。'];
+const labLabels = ['AI / TOOLS', 'UI / GRAPHICS', 'API / SYSTEMS'];
+const promptMetrics = [
+  { label: '目标', score: 94 },
+  { label: '约束', score: 88 },
+  { label: '上下文', score: 96 },
+  { label: '格式', score: 91 },
+  { label: '边界', score: 86 },
+];
+---
+
+<section class="section capabilities-section" id="capabilities" aria-labelledby="capabilities-title">
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div><p class="eyebrow">03 / 关于我与技术栈</p><h2 class="section__title" id="capabilities-title">保持好奇，<span class="muted">持续构建。</span></h2></div>
+      <p class="section__intro section__intro--right">在校生，喜欢边学边做。<br />从前端到后端，从桌面到 AI，都愿意动手试试。</p>
+    </div>
+
+    <div class="cap-shell">
+      <div class="cap-bus" data-cap-bus aria-hidden="true">
+        <span class="cap-bus__track"></span>
+        <span class="cap-bus__active"></span>
+      </div>
+      <div class="cap-grid">
+        {CAPABILITIES.map((group, index) => (
+          <article class="cap-card" data-capability={index} data-reveal>
+            <div class="cap-diagram" aria-hidden="true">
+              <div class="cap-diagram__meta mono"><span>0{index + 1}</span><span>{labLabels[index]}</span></div>
+
+              {index === 0 && (
+                <div class="cap-lab cap-lab--ai">
+                  <div class="ai-meters">
+                    {promptMetrics.map((m, mIdx) => (
+                      <div class="ai-meter" style={`--score: ${m.score}%; --bar-delay: ${mIdx * 55}ms`}>
+                        <span class="ai-meter__label">{m.label}</span>
+                        <span class="ai-meter__track"><span class="ai-meter__fill"></span></span>
+                        <span class="ai-meter__val mono">{m.score}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="ai-stream mono">
+                    <span class="ai-stream__dot"></span>
+                    <span>SSE · 5-DIM DIAGNOSTIC</span>
+                    <span class="ai-stream__cursor"></span>
+                  </div>
+                </div>
+              )}
+
+              {index === 1 && (
+                <div class="cap-lab cap-lab--gfx">
+                  <div class="gfx-stack">
+                    <div class="gfx-layer gfx-layer--shader mono"><span>WEBGL2 SHADER</span></div>
+                    <div class="gfx-layer gfx-layer--glass mono">
+                      <span>LIQUID GLASS</span>
+                      <span class="gfx-layer__sheen"></span>
+                    </div>
+                    <div class="gfx-layer gfx-layer--ui mono"><span>WORKBENCH UI</span></div>
+                  </div>
+                </div>
+              )}
+
+              {index === 2 && (
+                <div class="cap-lab cap-lab--sys">
+                  <svg class="sys-svg" viewBox="0 0 320 128" fill="none" stroke="currentColor" stroke-width="1.35">
+                    <path class="sys-wire" d="M26 64H98M222 64H294M160 44V84" />
+                    <path class="sys-packet sys-packet--a" d="M26 64H98L160 44H222L294 64" pathLength="100" />
+                    <path class="sys-packet sys-packet--b" d="M26 64H98L160 84H222L294 64" pathLength="100" />
+                    <circle class="cap-diagram__node cap-diagram__node--in" cx="26" cy="64" r="4.5" />
+                    <circle class="cap-diagram__node cap-diagram__node--out" cx="294" cy="64" r="4.5" />
+                    <g class="cap-diagram__core">
+                      <g class="cap-diagram__rack cap-diagram__rack--top">
+                        <rect class="cap-diagram__surface" x="108" y="20" width="104" height="30" rx="6" />
+                        <circle class="cap-diagram__status" cx="122" cy="35" r="3" />
+                        <path d="M134 35h64" />
+                      </g>
+                      <g class="cap-diagram__rack cap-diagram__rack--bottom">
+                        <rect class="cap-diagram__surface" x="108" y="78" width="104" height="30" rx="6" />
+                        <circle class="cap-diagram__status" cx="122" cy="93" r="3" />
+                        <path d="M134 93h64" />
+                      </g>
+                    </g>
+                  </svg>
+                  <div class="sys-foot mono"><span>REQ → ROUTER → DATA</span><span>P99 · 14ms</span></div>
+                </div>
+              )}
+            </div>
+            <h3 class="cap-card__title">{group.title}</h3>
+            <p class="cap-card__desc">{descriptions[index]}</p>
+            <ul class="cap-card__list">{group.items.map((item) => <li>{item}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="engineering-note" data-reveal><span class="mono">&lt;/&gt;</span><p>代码之外，测试、文档和 CI 也是作品的一部分。</p><span class="mono">BUILD WITH CARE.</span></div>
+  </div>
+</section>

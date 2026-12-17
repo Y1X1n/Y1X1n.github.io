@@ -1,0 +1,82 @@
+---
+import { UPSTREAM_REPOS } from '@/data/upstream';
+import stats from '@/data/stats.json';
+
+const prDigits = String(stats.mergedPrs).split('');
+const reelDigits = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+---
+
+<section class="section oss-section" id="oss" aria-labelledby="oss-title">
+  <canvas class="oss-graph" data-oss-graph aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="section__head" data-reveal>
+      <div><p class="eyebrow">02 / 开源贡献</p><h2 class="section__title" id="oss-title">写自己的工具，<br />也让共同的工具更好。</h2><p class="section__intro">从中文关键词匹配，到桌面渲染的细节。<br />每一次改进，都有可追溯的 Pull Request。</p></div>
+      <div class="oss-stat" data-oss-stat>
+        <strong class="mono">
+          <span class="odometer" data-odometer aria-label={String(stats.mergedPrs)}>
+            {prDigits.map((digit, index) => (
+              <span class="odometer__digit" style={`--digit: ${digit}; --digit-delay: ${index * 130}ms`} aria-hidden="true">
+                <span class="odometer__strip">
+                  {reelDigits.map((n) => <span>{n}</span>)}
+                </span>
+              </span>
+            ))}
+          </span>
+          <span class="oss-stat__arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
+        </strong>
+        <span>个 PR 已合并至这两个上游仓库</span>
+        <span class="mono oss-stat__date">更新于 {stats.syncedAt}</span>
+      </div>
+    </div>
+    <div class="ledger-grid">
+      {UPSTREAM_REPOS.map((repo) => {
+        const repoStat = stats.upstream[repo.starsKey as keyof typeof stats.upstream];
+        return (
+          <article class="pr-ledger" data-reveal data-git-ledger>
+            <div class="pr-ledger__head">
+              <svg class="repo-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path class="repo-icon__base" d="M6 7.5v9M18 8.5v2a6 6 0 0 1-6 6H6" />
+                <path class="repo-icon__merge" d="M18 8.5v2a6 6 0 0 1-6 6H6" pathLength="100" />
+                <circle class="repo-icon__node" cx="6" cy="5" r="2.5" />
+                <circle class="repo-icon__node repo-icon__node--merged" cx="6" cy="19" r="2.5" />
+                <circle class="repo-icon__node repo-icon__node--branch" cx="18" cy="6" r="2.5" />
+              </svg>
+              <span class="pr-ledger__stars mono"><span class="pr-ledger__star" aria-hidden="true">☆</span> {repoStat.stars}</span>
+              <a class="pr-ledger__repo" href={repo.repoUrl} target="_blank" rel="noopener noreferrer">{repo.repo}<span aria-hidden="true">↗</span></a>
+              <p class="pr-ledger__meta">{repo.summary}</p>
+            </div>
+            <div class="pr-ledger__list" data-pr-list>
+              <span class="pr-list-highlight" aria-hidden="true"></span>
+              <span class="git-trunk" aria-hidden="true"><span class="git-trunk__fill"></span></span>
+              {repo.prs.slice(0, 3).map((pr, prIndex) => (
+                <a class="pr-row" href={pr.url} target="_blank" rel="noopener noreferrer" data-git-row={prIndex} data-pr-code={pr.label}>
+                  <span class="git-node" aria-hidden="true"></span>
+                  <span class="git-branch-tick" aria-hidden="true"></span>
+                  <div class="pr-row__meta"><span class="pr-num" data-pr-num>{pr.label}</span><span class="pr-pill">{pr.status === 'merged' ? 'Merged' : 'Review'}</span></div>
+                  <span class="pr-row__title">{pr.title}</span>
+                  <span class="pr-row__arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
+                </a>
+              ))}
+            </div>
+            <details class="pr-more">
+              <summary><span>查看其余 {repo.prs.length - 3} 项贡献</span><span class="pr-more__plus" aria-hidden="true">+</span></summary>
+              <div class="pr-more__content" data-pr-list>
+                <span class="pr-list-highlight" aria-hidden="true"></span>
+                <span class="git-trunk git-trunk--more" aria-hidden="true"><span class="git-trunk__fill"></span></span>
+                {repo.prs.slice(3).map((pr) => (
+                  <a class="pr-row" href={pr.url} target="_blank" rel="noopener noreferrer" data-lit="true" data-pr-code={pr.label}>
+                    <span class="git-node" aria-hidden="true"></span>
+                    <span class="git-branch-tick" aria-hidden="true"></span>
+                    <div class="pr-row__meta"><span class="pr-num" data-pr-num>{pr.label}</span><span class="pr-pill">{pr.status === 'merged' ? 'Merged' : 'Review'}</span></div>
+                    <span class="pr-row__title">{pr.title}</span>
+                    <span class="pr-row__arrow" aria-hidden="true"><span>↗</span><span>↗</span></span>
+                  </a>
+                ))}
+              </div>
+            </details>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
