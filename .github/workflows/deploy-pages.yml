@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # sync-stats 用 GITHUB_TOKEN 提交不会触发 push 工作流，每日定时重建以带上最新 stats
+    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
