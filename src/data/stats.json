@@ -1,6 +1,6 @@
 {
-  "syncedAt": "2026-12-24",
-  "mergedPrs": 25,
+  "syncedAt": "2026-12-25",
+  "mergedPrs": 26,
   "projects": {
     "dsh-prompt-optimizer": {
       "stars": 42,
@@ -21,11 +21,11 @@
   "upstream": {
     "vllm-project/semantic-router": {
       "stars": "6.9K",
-      "merged": 13,
-      "open": 4
+      "merged": 14,
+      "open": 3
     },
     "elysia395/dsh-wallpaper-engine": {
-      "stars": "10.6K",
+      "stars": "10.7K",
       "merged": 12,
       "open": 0
     }
