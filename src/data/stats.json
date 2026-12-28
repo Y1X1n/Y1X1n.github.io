@@ -1,11 +1,11 @@
 {
-  "syncedAt": "2026-12-27",
-  "mergedPrs": 27,
+  "syncedAt": "2026-12-28",
+  "mergedPrs": 28,
   "projects": {
     "dsh-prompt-optimizer": {
-      "stars": 42,
-      "version": "v0.7.2",
-      "releases": 33
+      "stars": 43,
+      "version": "v0.8.0",
+      "releases": 34
     },
     "we-for-vscode": {
       "stars": 6,
@@ -22,11 +22,11 @@
     "vllm-project/semantic-router": {
       "stars": "7.0K",
       "merged": 15,
-      "open": 2
+      "open": 4
     },
     "elysia395/dsh-wallpaper-engine": {
-      "stars": "11.0K",
-      "merged": 12,
+      "stars": "11.2K",
+      "merged": 13,
       "open": 0
     }
   }
